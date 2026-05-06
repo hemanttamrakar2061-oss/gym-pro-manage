@@ -72,11 +72,19 @@ export default function WorkoutPlans() {
             <label className="text-body-sm text-stone font-medium block mb-1">Plan Title</label>
             <input className={`w-full ${inputClass}`} value={form.title} onChange={e => set('title', e.target.value)} placeholder="e.g. Beginner Strength" />
           </div>
+          <div>
+            <label className="text-body-sm text-stone font-medium block mb-1">Goal</label>
+            <input className={`w-full ${inputClass}`} value={form.goal} onChange={e => set('goal', e.target.value)} placeholder="e.g. Build strength" />
+          </div>
           <div className="grid grid-cols-2 gap-4">
             <div><label className="text-body-sm text-stone font-medium block mb-1">Start Date</label>
               <input type="date" className={`w-full ${inputClass}`} value={form.start_date} onChange={e => set('start_date', e.target.value)} /></div>
             <div><label className="text-body-sm text-stone font-medium block mb-1">End Date</label>
               <input type="date" className={`w-full ${inputClass}`} value={form.end_date} onChange={e => set('end_date', e.target.value)} /></div>
+          </div>
+          <div>
+            <label className="text-body-sm text-stone font-medium block mb-1">Notes</label>
+            <input className={`w-full ${inputClass}`} value={form.notes} onChange={e => set('notes', e.target.value)} placeholder="Optional notes for the member" />
           </div>
           <div>
             <div className="flex items-center justify-between mb-3">
