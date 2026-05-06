@@ -16,6 +16,7 @@ app.use(express.json())
 app.use(globalLimit)
 
 app.use('/api/auth', require('./routes/auth'))
+app.use('/api/member', require('./routes/member'))
 
 require('./sockets/chatSocket')(io)
 
