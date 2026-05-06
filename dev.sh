@@ -29,6 +29,16 @@ cleanup() {
 }
 trap cleanup INT TERM
 
+# ── port helpers ────────────────────────────────────────────────────────────
+port_free() {
+  ! (ss -tln 2>/dev/null || netstat -tln 2>/dev/null) | grep -q ":${1} "
+}
+find_free_port() {
+  local p=$1
+  while ! port_free "$p"; do p=$((p+1)); done
+  echo "$p"
+}
+
 # ── install dependencies ────────────────────────────────────────────────────
 install_deps() {
   info "Installing backend dependencies..."
@@ -45,35 +55,42 @@ seed_db() {
   success "Database seeded."
 }
 
-# ── check .env ──────────────────────────────────────────────────────────────
-if [ ! -f "$BACKEND/.env" ]; then
-  warn ".env not found in backend/ — creating default..."
-  cat > "$BACKEND/.env" <<'EOF'
+# ── check .env (written later in dev with the resolved port) ────────────────
+ensure_env() {
+  local bp="${1:-5000}" fp="${2:-5173}"
+  if [ ! -f "$BACKEND/.env" ]; then
+    warn ".env not found in backend/ — creating defaults..."
+    cat > "$BACKEND/.env" <<EOF
 JWT_SECRET=gympro-dev-secret-change-in-production
-FRONTEND_URL=http://localhost:5173
+FRONTEND_URL=http://localhost:${fp}
 DATABASE_PATH=./src/database/gympro.db
-PORT=5000
+PORT=${bp}
 EOF
-  success "Created backend/.env with defaults."
-fi
+    success "Created backend/.env"
+  fi
+}
 
 case "$MODE" in
   install)
+    ensure_env
     install_deps
     ;;
 
   seed)
+    ensure_env
     install_deps
     seed_db
     ;;
 
   test)
+    ensure_env
     install_deps
     info "Running backend tests..."
     (cd "$BACKEND" && npm test)
     ;;
 
   build)
+    ensure_env
     install_deps
     info "Building frontend for production..."
     (cd "$FRONTEND" && npm run build)
@@ -81,21 +98,34 @@ case "$MODE" in
     ;;
 
   dev)
+    # ── find free ports ──────────────────────────────────────────────────
+    BP=$(find_free_port 5000)
+    FP=$(find_free_port 5173)
+    if [ "$BP" != "5000" ]; then
+      warn "Port 5000 in use — using backend port $BP instead."
+    fi
+    if [ "$FP" != "5173" ]; then
+      warn "Port 5173 in use — using frontend port $FP instead."
+    fi
+
+    ensure_env "$BP" "$FP"
     install_deps
     seed_db
 
-    info "Starting backend on http://localhost:5000 ..."
-    (cd "$BACKEND" && npm run dev) &
+    info "Starting backend on http://localhost:${BP} ..."
+    (cd "$BACKEND" && PORT="$BP" npm run dev) &
     BACKEND_PID=$!
 
-    info "Starting frontend on http://localhost:5173 ..."
-    (cd "$FRONTEND" && npm run dev) &
+    info "Starting frontend on http://localhost:${FP} ..."
+    (cd "$FRONTEND" && VITE_API_URL="http://localhost:${BP}" \
+                       VITE_SOCKET_URL="http://localhost:${BP}" \
+                       npm run dev -- --port "$FP") &
     FRONTEND_PID=$!
 
     echo ""
     success "GymPro Nepal is running!"
-    echo -e "  ${CYAN}Frontend:${NC}  http://localhost:5173"
-    echo -e "  ${CYAN}Backend:${NC}   http://localhost:5000"
+    echo -e "  ${CYAN}Frontend:${NC}  http://localhost:${FP}"
+    echo -e "  ${CYAN}Backend:${NC}   http://localhost:${BP}"
     echo ""
     echo -e "  ${CYAN}Admin:${NC}     admin@gympro.com   / Admin@123"
     echo -e "  ${CYAN}Trainer:${NC}   trainer1@gympro.com / Trainer@123"
@@ -108,8 +138,8 @@ case "$MODE" in
 
   stop)
     info "Stopping GymPro servers..."
-    pkill -f "gympro-backend" 2>/dev/null || true
-    pkill -f "vite"           2>/dev/null || true
+    pkill -f "gym-app/backend" 2>/dev/null || true
+    pkill -f "vite"            2>/dev/null || true
     success "Stopped."
     ;;
 

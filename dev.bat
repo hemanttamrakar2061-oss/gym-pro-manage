@@ -32,15 +32,28 @@ if /i "%MODE%"=="help"    goto :usage
 echo [gym] Unknown command: %MODE%
 goto :usage
 
+:: ── find a free TCP port starting from %1 ──────────────────────────────────
+:find_free_port
+set "_p=%~1"
+:_port_loop
+netstat -an 2>nul | findstr /r ":%_p% " >nul 2>&1
+if not errorlevel 1 (
+    set /a "_p+=1"
+    goto :_port_loop
+)
+set "FREE_PORT=%_p%"
+goto :eof
+
 :: ── create .env if missing ─────────────────────────────────────────────────
 :ensure_env
+:: %1 = backend port, %2 = frontend port
 if not exist "%BACKEND%\.env" (
     echo [gym] .env not found in backend\ -- creating defaults...
     (
         echo JWT_SECRET=gympro-dev-secret-change-in-production
-        echo FRONTEND_URL=http://localhost:5173
+        echo FRONTEND_URL=http://localhost:%~2
         echo DATABASE_PATH=./src/database/gympro.db
-        echo PORT=5000
+        echo PORT=%~1
     ) > "%BACKEND%\.env"
     echo [gym] Created backend\.env with defaults.
 )
@@ -48,7 +61,7 @@ goto :eof
 
 :: ── install ────────────────────────────────────────────────────────────────
 :install
-call :ensure_env
+call :ensure_env 5000 5173
 echo [gym] Installing backend dependencies...
 pushd "%BACKEND%" && npm install --silent && popd
 echo [gym] Installing frontend dependencies...
@@ -87,22 +100,36 @@ goto :eof
 
 :: ── dev ────────────────────────────────────────────────────────────────────
 :dev
-call :seed
+:: find free ports
+call :find_free_port 5000
+set "BP=%FREE_PORT%"
+call :find_free_port 5173
+set "FP=%FREE_PORT%"
+
+if not "%BP%"=="5000" echo [gym] Port 5000 in use -- using backend port %BP% instead.
+if not "%FP%"=="5173" echo [gym] Port 5173 in use -- using frontend port %FP% instead.
+
+call :ensure_env %BP% %FP%
+call :install
+
+echo [gym] Seeding database...
+pushd "%BACKEND%" && npm run seed && popd
+echo [gym] Database seeded.
 
 echo.
-echo [gym] Starting backend on http://localhost:5000 ...
-start "GymPro Backend" /min cmd /c "cd /d "%BACKEND%" && npm run dev"
+echo [gym] Starting backend on http://localhost:%BP% ...
+start "GymPro Backend" /min cmd /c "cd /d "%BACKEND%" && set PORT=%BP% && npm run dev"
 
-echo [gym] Starting frontend on http://localhost:5173 ...
-start "GymPro Frontend" /min cmd /c "cd /d "%FRONTEND%" && npm run dev"
+echo [gym] Starting frontend on http://localhost:%FP% ...
+start "GymPro Frontend" /min cmd /c "cd /d "%FRONTEND%" && set VITE_API_URL=http://localhost:%BP% && set VITE_SOCKET_URL=http://localhost:%BP% && npm run dev -- --port %FP%"
 
 :: wait a moment then open browser
-timeout /t 4 /nobreak >nul
+timeout /t 5 /nobreak >nul
 echo.
 echo [gym] GymPro Nepal is running!
 echo.
-echo   Frontend:   http://localhost:5173
-echo   Backend:    http://localhost:5000
+echo   Frontend:   http://localhost:%FP%
+echo   Backend:    http://localhost:%BP%
 echo.
 echo   Admin:      admin@gympro.com    / Admin@123
 echo   Trainer:    trainer1@gympro.com / Trainer@123
@@ -111,7 +138,7 @@ echo.
 echo   Close the Backend and Frontend windows to stop, or run:
 echo     dev.bat stop
 echo.
-start http://localhost:5173
+start http://localhost:%FP%
 goto :eof
 
 :: ── usage ──────────────────────────────────────────────────────────────────
