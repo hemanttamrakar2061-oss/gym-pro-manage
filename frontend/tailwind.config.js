@@ -1,0 +1,53 @@
+/** @type {import('tailwindcss').Config} */
+export default {
+  content: ['./index.html', './src/**/*.{js,jsx}'],
+  theme: {
+    extend: {
+      colors: {
+        'canvas-dark':      '#000000',
+        'canvas-light':     '#ffffff',
+        'surface-deep':     '#0a0a0a',
+        'surface-elevated': '#16181a',
+        'surface-soft':     '#f4f4f4',
+        'surface-card':     '#ffffff',
+        'primary':          '#494fdf',
+        'primary-bright':   '#4f55f1',
+        'primary-deep':     '#3a40c4',
+        'on-primary':       '#ffffff',
+        'on-dark':          '#ffffff',
+        'on-dark-mute':     'rgba(255,255,255,0.72)',
+        'ink':              '#191c1f',
+        'body-text':        '#1f2226',
+        'muted':            '#505a63',
+        'stone':            '#8d969e',
+        'faint':            '#c9c9cd',
+        'hairline-light':   '#e2e2e7',
+        'hairline-strong':  '#191c1f',
+      },
+      borderRadius: {
+        'sm':   '8px',
+        'md':   '12px',
+        'lg':   '20px',
+        'xl':   '28px',
+        'full': '9999px',
+      },
+      fontFamily: {
+        sans: ['Inter', 'system-ui', 'sans-serif'],
+        display: ['Inter', 'system-ui', 'sans-serif'],
+      },
+      fontSize: {
+        'display-xl': ['80px',  { lineHeight: '1.0',  letterSpacing: '-0.8px' }],
+        'display-lg': ['48px',  { lineHeight: '1.21', letterSpacing: '-0.48px' }],
+        'display-md': ['40px',  { lineHeight: '1.2',  letterSpacing: '-0.4px' }],
+        'heading-lg': ['32px',  { lineHeight: '1.19', letterSpacing: '-0.32px' }],
+        'heading-md': ['24px',  { lineHeight: '1.33', letterSpacing: '0' }],
+        'heading-sm': ['20px',  { lineHeight: '1.4',  letterSpacing: '0' }],
+        'body-lg':    ['18px',  { lineHeight: '1.56', letterSpacing: '-0.09px' }],
+        'body-md':    ['16px',  { lineHeight: '1.5',  letterSpacing: '0.24px' }],
+        'body-sm':    ['14px',  { lineHeight: '1.43', letterSpacing: '0' }],
+        'caption':    ['13px',  { lineHeight: '1.4',  letterSpacing: '0' }],
+      },
+    },
+  },
+  plugins: [],
+}
