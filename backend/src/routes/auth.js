@@ -27,4 +27,6 @@ router.post('/reset-password', authLimiter, [
   body('password').isLength({ min: 8 }),
 ], validate, ctrl.resetPassword)
 
+router.put('/change-password', auth, ctrl.changePassword)
+
 module.exports = router

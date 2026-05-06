@@ -45,7 +45,7 @@ export default function MemberChat() {
         <>
           <div className="flex-1 overflow-y-auto flex flex-col gap-3 mb-4">
             {messages.map(m => {
-              const mine = m.sender_id === user?.id
+              const mine = String(m.sender_id) === String(user?.id)
               return (
                 <div key={m.id} className={`flex ${mine ? 'justify-end' : 'justify-start'}`}>
                   <div className={`max-w-xs lg:max-w-md px-4 py-2.5 rounded-xl text-body-sm ${mine ? 'bg-primary text-on-primary' : 'bg-surface-elevated text-on-dark'}`}>

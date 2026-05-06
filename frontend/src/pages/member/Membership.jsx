@@ -37,7 +37,7 @@ export default function Membership() {
             <div><p className="text-caption text-on-dark-mute">Days Remaining</p><p className="text-body-md text-on-dark">{membership.daysLeft}</p></div>
           </div>
           <div className="mt-6 bg-surface-deep rounded-full h-2">
-            <div className="bg-primary h-2 rounded-full" style={{ width: `${Math.min(100, ((membership.daysLeft ?? 0) / (membership.duration_days || 1)) * 100)}%` }} />
+            <div className="bg-primary h-2 rounded-full" style={{ width: `${Math.min(100, Math.max(0, (1 - (membership.daysLeft ?? 0) / (membership.duration_days || 1)) * 100))}%` }} />
           </div>
         </div>
       ) : (

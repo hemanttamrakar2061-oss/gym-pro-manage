@@ -79,4 +79,14 @@ const resetPassword = (req, res) => {
   res.json({ message: 'Password reset successfully' })
 }
 
-module.exports = { register, login, me, updateLanguage, forgotPassword, resetPassword }
+const changePassword = async (req, res) => {
+  const { password } = req.body
+  if (!password || password.length < 8) {
+    return res.status(400).json({ message: 'Password must be at least 8 characters' })
+  }
+  const password_hash = await bcrypt.hash(password, 12)
+  db.prepare('UPDATE users SET password_hash=? WHERE id=?').run(password_hash, req.user.userId)
+  res.json({ message: 'Password updated' })
+}
+
+module.exports = { register, login, me, updateLanguage, forgotPassword, resetPassword, changePassword }
