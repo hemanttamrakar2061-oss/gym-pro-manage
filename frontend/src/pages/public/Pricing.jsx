@@ -13,7 +13,7 @@ export default function Pricing() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    api.get('/api/admin/membership-plans').then(r => setPlans(r.data.plans || [])).catch(() => {}).finally(() => setLoading(false))
+    api.get('/api/public/plans').then(r => setPlans(r.data.plans || [])).catch(() => {}).finally(() => setLoading(false))
   }, [])
 
   return (

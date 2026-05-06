@@ -16,6 +16,7 @@ app.use(express.json())
 app.use(globalLimit)
 
 app.use('/api/auth', require('./routes/auth'))
+app.use('/api/public', require('./routes/public'))
 app.use('/api/member', require('./routes/member'))
 app.use('/api/trainer', require('./routes/trainer'))
 app.use('/api/admin', require('./routes/admin'))

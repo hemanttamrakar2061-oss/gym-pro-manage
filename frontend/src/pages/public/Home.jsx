@@ -21,8 +21,8 @@ export default function Home() {
   const [trainers, setTrainers] = useState([])
 
   useEffect(() => {
-    api.get('/api/admin/membership-plans').then(r => setPlans(r.data.plans || [])).catch(() => {})
-    api.get('/api/admin/trainers').then(r => setTrainers((r.data.trainers || []).slice(0, 3))).catch(() => {})
+    api.get('/api/public/plans').then(r => setPlans(r.data.plans || [])).catch(() => {})
+    api.get('/api/public/trainers').then(r => setTrainers((r.data.trainers || []).slice(0, 3))).catch(() => {})
   }, [])
 
   return (

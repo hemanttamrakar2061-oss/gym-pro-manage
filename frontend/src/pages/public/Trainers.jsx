@@ -8,7 +8,7 @@ export default function Trainers() {
   const [loading, setLoading] = useState(true)
 
   useEffect(() => {
-    api.get('/api/admin/trainers').then(r => setTrainers(r.data.trainers || [])).catch(() => {}).finally(() => setLoading(false))
+    api.get('/api/public/trainers').then(r => setTrainers(r.data.trainers || [])).catch(() => {}).finally(() => setLoading(false))
   }, [])
 
   return (
