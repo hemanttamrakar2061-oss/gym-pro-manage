@@ -20,11 +20,13 @@ export default function Register() {
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
 
   const submit = async () => {
+    if (loading) return
     setLoading(true); setError('')
     try {
       await register(form)
     } catch (err) {
       setError(err.response?.data?.message || t('common.error'))
+    } finally {
       setLoading(false)
     }
   }
@@ -55,7 +57,7 @@ export default function Register() {
               <Button variant="primary" className="w-full mt-2"
                 onClick={() => {
                   if (!form.full_name || !form.email || form.password.length < 8) {
-                    setError('Please fill all fields (password min 8 chars)')
+                    setError(t('auth.validationError'))
                     return
                   }
                   setError('')
@@ -72,7 +74,7 @@ export default function Register() {
                 <label className="text-body-sm text-stone font-medium block mb-3">{t('ai.goal')}</label>
                 <div className="grid grid-cols-2 gap-2">
                   {goals.map(g => (
-                    <button key={g} onClick={() => set('fitness_goal', g)}
+                    <button type="button" key={g} onClick={() => set('fitness_goal', g)}
                       className={`px-3 py-2 rounded-md text-body-sm border transition-colors ${form.fitness_goal === g ? 'bg-primary border-primary text-on-primary' : 'border-hairline-dark text-on-dark-mute hover:border-primary'}`}>
                       {g}
                     </button>
@@ -83,7 +85,7 @@ export default function Register() {
                 <label className="text-body-sm text-stone font-medium block mb-3">{t('ai.level')}</label>
                 <div className="flex gap-2">
                   {levels.map(l => (
-                    <button key={l} onClick={() => set('experience_level', l)}
+                    <button type="button" key={l} onClick={() => set('experience_level', l)}
                       className={`flex-1 px-3 py-2 rounded-md text-body-sm border capitalize transition-colors ${form.experience_level === l ? 'bg-primary border-primary text-on-primary' : 'border-hairline-dark text-on-dark-mute hover:border-primary'}`}>
                       {l}
                     </button>

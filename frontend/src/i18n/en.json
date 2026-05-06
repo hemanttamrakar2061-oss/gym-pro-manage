@@ -1,0 +1,65 @@
+{
+  "nav": {
+    "home": "Home", "about": "About", "trainers": "Trainers",
+    "pricing": "Pricing", "contact": "Contact",
+    "login": "Login", "register": "Get Started", "logout": "Logout"
+  },
+  "dashboard": "Dashboard",
+  "membership": {
+    "title": "Membership", "active": "Active", "expired": "Expired",
+    "expiring": "Expiring Soon", "daysLeft": "{{count}} days left",
+    "noMembership": "No active membership"
+  },
+  "workout": {
+    "title": "Workout", "today": "Today's Workout",
+    "completed": "Completed", "pending": "Pending",
+    "noWorkout": "No workout assigned for today"
+  },
+  "profile": {
+    "title": "Profile", "name": "Full Name", "email": "Email",
+    "phone": "Phone", "age": "Age", "gender": "Gender",
+    "height": "Height (cm)", "weight": "Weight (kg)",
+    "goal": "Fitness Goal", "level": "Experience Level",
+    "injuries": "Injury Notes", "save": "Save Changes"
+  },
+  "chat": {
+    "title": "Chat", "send": "Send", "typing": "typing...",
+    "noConversations": "No conversations yet"
+  },
+  "ai": {
+    "title": "AI Coach", "generate": "Generate Plan",
+    "goal": "Fitness Goal", "level": "Experience Level",
+    "days": "Days per week", "equipment": "Equipment",
+    "injuries": "Injury notes", "history": "Previous Plans"
+  },
+  "progress": { "title": "Progress", "weight": "Weight", "attendance": "Attendance" },
+  "payments": { "title": "Payments", "amount": "Amount", "date": "Date", "method": "Method", "status": "Status" },
+  "settings": { "title": "Settings", "language": "Language", "password": "Change Password", "save": "Save" },
+  "admin": {
+    "members": "Members", "trainers": "Trainers", "memberships": "Memberships",
+    "payments": "Payments", "reports": "Reports", "settings": "Settings",
+    "addMember": "Add Member", "addTrainer": "Add Trainer", "addPlan": "Add Plan",
+    "assignTrainer": "Assign Trainer", "totalMembers": "Total Members",
+    "activeMs": "Active Memberships", "revenue": "Monthly Revenue"
+  },
+  "trainer": {
+    "dashboard": "Trainer Dashboard", "members": "My Members",
+    "workoutPlans": "Workout Plans", "schedule": "Schedule", "reports": "Reports"
+  },
+  "common": {
+    "save": "Save", "cancel": "Cancel", "delete": "Delete", "edit": "Edit",
+    "loading": "Loading...", "error": "Something went wrong", "submit": "Submit",
+    "search": "Search", "noData": "No data found", "confirm": "Confirm"
+  },
+  "auth": {
+    "email": "Email", "password": "Password", "name": "Full Name",
+    "forgotPassword": "Forgot password?", "resetPassword": "Reset Password",
+    "loginTitle": "Welcome back", "registerTitle": "Join GymPro Nepal",
+    "alreadyHaveAccount": "Already have an account?", "noAccount": "Don't have an account?",
+    "validationError": "Please fill all required fields (password min 8 characters)"
+  },
+  "pricing": {
+    "title": "Choose Your Plan", "perMonth": "/month", "getStarted": "Get Started",
+    "mostPopular": "Most Popular"
+  }
+}

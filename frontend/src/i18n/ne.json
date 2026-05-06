@@ -1,0 +1,65 @@
+{
+  "nav": {
+    "home": "गृहपृष्ठ", "about": "हाम्रोबारे", "trainers": "प्रशिक्षकहरू",
+    "pricing": "मूल्य", "contact": "सम्पर्क",
+    "login": "लगइन", "register": "सुरु गर्नुहोस्", "logout": "लगआउट"
+  },
+  "dashboard": "ड्यासबोर्ड",
+  "membership": {
+    "title": "सदस्यता", "active": "सक्रिय", "expired": "म्याद सकियो",
+    "expiring": "म्याद सकिँदै", "daysLeft": "{{count}} दिन बाँकी",
+    "noMembership": "कुनै सक्रिय सदस्यता छैन"
+  },
+  "workout": {
+    "title": "व्यायाम", "today": "आजको व्यायाम",
+    "completed": "सम्पन्न", "pending": "बाँकी",
+    "noWorkout": "आज कुनै व्यायाम तोकिएको छैन"
+  },
+  "profile": {
+    "title": "प्रोफाइल", "name": "पूरा नाम", "email": "इमेल",
+    "phone": "फोन", "age": "उमेर", "gender": "लिङ्ग",
+    "height": "उचाइ (सेमी)", "weight": "तौल (के.जी.)",
+    "goal": "स्वास्थ्य लक्ष्य", "level": "अनुभव स्तर",
+    "injuries": "चोटपटकको विवरण", "save": "परिवर्तन सुरक्षित गर्नुहोस्"
+  },
+  "chat": {
+    "title": "च्याट", "send": "पठाउनुहोस्", "typing": "टाइप गर्दै...",
+    "noConversations": "अहिलेसम्म कुनै कुराकानी छैन"
+  },
+  "ai": {
+    "title": "AI प्रशिक्षक", "generate": "योजना बनाउनुहोस्",
+    "goal": "स्वास्थ्य लक्ष्य", "level": "अनुभव स्तर",
+    "days": "हप्तामा दिनहरू", "equipment": "उपकरण",
+    "injuries": "चोटपटकको विवरण", "history": "पुराना योजनाहरू"
+  },
+  "progress": { "title": "प्रगति", "weight": "तौल", "attendance": "उपस्थिति" },
+  "payments": { "title": "भुक्तानीहरू", "amount": "रकम", "date": "मिति", "method": "तरिका", "status": "स्थिति" },
+  "settings": { "title": "सेटिङ्स", "language": "भाषा", "password": "पासवर्ड परिवर्तन", "save": "सुरक्षित गर्नुहोस्" },
+  "admin": {
+    "members": "सदस्यहरू", "trainers": "प्रशिक्षकहरू", "memberships": "सदस्यताहरू",
+    "payments": "भुक्तानीहरू", "reports": "प्रतिवेदन", "settings": "सेटिङ्स",
+    "addMember": "सदस्य थप्नुहोस्", "addTrainer": "प्रशिक्षक थप्नुहोस्", "addPlan": "योजना थप्नुहोस्",
+    "assignTrainer": "प्रशिक्षक तोक्नुहोस्", "totalMembers": "कुल सदस्यहरू",
+    "activeMs": "सक्रिय सदस्यताहरू", "revenue": "मासिक आम्दानी"
+  },
+  "trainer": {
+    "dashboard": "प्रशिक्षक ड्यासबोर्ड", "members": "मेरा सदस्यहरू",
+    "workoutPlans": "व्यायाम योजनाहरू", "schedule": "तालिका", "reports": "प्रतिवेदन"
+  },
+  "common": {
+    "save": "सुरक्षित", "cancel": "रद्द", "delete": "मेट्नुहोस्", "edit": "सम्पादन",
+    "loading": "लोड हुँदैछ...", "error": "केही गलत भयो", "submit": "पेश गर्नुहोस्",
+    "search": "खोज्नुहोस्", "noData": "कुनै डाटा फेला परेन", "confirm": "पुष्टि"
+  },
+  "auth": {
+    "email": "इमेल", "password": "पासवर्ड", "name": "पूरा नाम",
+    "forgotPassword": "पासवर्ड भुल्नुभयो?", "resetPassword": "पासवर्ड रिसेट",
+    "loginTitle": "स्वागत छ", "registerTitle": "GymPro Nepal मा सामेल हुनुहोस्",
+    "alreadyHaveAccount": "पहिले नै खाता छ?", "noAccount": "खाता छैन?",
+    "validationError": "कृपया सबै आवश्यक फिल्डहरू भर्नुहोस् (पासवर्ड न्यूनतम ८ अक्षर)"
+  },
+  "pricing": {
+    "title": "आफ्नो योजना छान्नुहोस्", "perMonth": "/महिना", "getStarted": "सुरु गर्नुहोस्",
+    "mostPopular": "सबैभन्दा लोकप्रिय"
+  }
+}

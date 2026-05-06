@@ -14,6 +14,7 @@ export default function Login() {
 
   const handle = async (e) => {
     e.preventDefault()
+    if (loading) return
     setLoading(true); setError('')
     try {
       await login(form.email, form.password)
