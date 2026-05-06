@@ -52,7 +52,8 @@ const createMember = (req, res) => {
 
 const updateMember = (req, res) => {
   const { full_name, phone, status } = req.body
-  db.prepare('UPDATE users SET full_name=?,phone=?,status=? WHERE id=? AND role=?').run(full_name, phone, status, req.params.id, 'member')
+  const result = db.prepare('UPDATE users SET full_name=?,phone=?,status=? WHERE id=? AND role=?').run(full_name, phone, status, req.params.id, 'member')
+  if (result.changes === 0) return res.status(404).json({ message: 'Member not found' })
   res.json({ message: 'Member updated' })
 }
 
@@ -93,11 +94,13 @@ const createTrainer = (req, res) => {
 
 const updateTrainer = (req, res) => {
   const { full_name, phone, status, specialization, experience_years, bio, certification } = req.body
-  db.transaction(() => {
-    db.prepare('UPDATE users SET full_name=?,phone=?,status=? WHERE id=?').run(full_name, phone, status, req.params.id)
+  const changed = db.transaction(() => {
+    const r = db.prepare('UPDATE users SET full_name=?,phone=?,status=? WHERE id=? AND role=?').run(full_name, phone, status, req.params.id, 'trainer')
     db.prepare('UPDATE trainer_profiles SET specialization=?,experience_years=?,bio=?,certification=? WHERE user_id=?')
       .run(specialization, experience_years, bio, certification, req.params.id)
+    return r.changes
   })()
+  if (changed === 0) return res.status(404).json({ message: 'Trainer not found' })
   res.json({ message: 'Trainer updated' })
 }
 

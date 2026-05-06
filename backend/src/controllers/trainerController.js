@@ -26,11 +26,13 @@ const getMembers = (req, res) => {
 const getMemberById = (req, res) => {
   const trainerId = req.user.userId
   const memberId = req.params.id
+  const exists = db.prepare('SELECT u.id FROM users u WHERE u.id=? AND u.role=?').get(memberId, 'member')
+  if (!exists) return res.status(404).json({ message: 'Member not found' })
   const member = db.prepare(`
     SELECT u.*, mp.* FROM users u JOIN member_profiles mp ON mp.user_id=u.id
     WHERE u.id=? AND mp.assigned_trainer_id=?
   `).get(memberId, trainerId)
-  if (!member) return res.status(404).json({ message: 'Member not found' })
+  if (!member) return res.status(403).json({ message: 'Not your member' })
   const logs = db.prepare(`
     SELECT dtl.*, we.exercise_name FROM daily_training_logs dtl
     JOIN workout_exercises we ON we.id=dtl.exercise_id
@@ -80,6 +82,9 @@ const updateWorkoutPlan = (req, res) => {
 
 const markAttendance = (req, res) => {
   const { member_id, date } = req.body
+  const trainerId = req.user.userId
+  const owned = db.prepare('SELECT user_id FROM member_profiles WHERE user_id=? AND assigned_trainer_id=?').get(member_id, trainerId)
+  if (!owned) return res.status(403).json({ message: 'Not your member' })
   db.prepare(`
     INSERT OR IGNORE INTO daily_training_logs (member_id, exercise_id, log_date, completed)
     SELECT ?, we.id, ?, 1 FROM workout_exercises we
