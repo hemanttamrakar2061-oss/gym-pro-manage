@@ -2,6 +2,8 @@
 const db = require('../config/db')
 const { getMembershipStatus, getActiveMembership } = require('../services/membershipService')
 
+const DAYS = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday']
+
 const getDashboard = (req, res) => {
   const userId = req.user.userId
   const membership = getActiveMembership(userId)
@@ -12,6 +14,7 @@ const getDashboard = (req, res) => {
     WHERE mp.user_id = ?
   `).get(userId)
   const todayStr = new Date().toISOString().split('T')[0]
+  const dayName = DAYS[new Date().getDay()]
   const todayWorkout = db.prepare(`
     SELECT we.*, dtl.completed, dtl.id as log_id
     FROM workout_exercises we
@@ -19,7 +22,7 @@ const getDashboard = (req, res) => {
     LEFT JOIN daily_training_logs dtl ON dtl.exercise_id = we.id AND dtl.log_date = ? AND dtl.member_id = ?
     WHERE wp.member_id = ? AND (we.day_of_week IS NULL OR we.day_of_week = ?)
     ORDER BY we.id
-  `).all(todayStr, userId, userId, new Date().toLocaleDateString('en-US', { weekday: 'long' }))
+  `).all(todayStr, userId, userId, dayName)
   const thisMonth = todayStr.slice(0, 7)
   const attendance = db.prepare(`
     SELECT COUNT(DISTINCT log_date) as days
@@ -43,10 +46,11 @@ const getProfile = (req, res) => {
     SELECT u.full_name, u.email, u.phone, u.language, mp.*,
            t.full_name as trainer_name
     FROM users u
-    JOIN member_profiles mp ON mp.user_id = u.id
+    LEFT JOIN member_profiles mp ON mp.user_id = u.id
     LEFT JOIN users t ON t.id = mp.assigned_trainer_id
     WHERE u.id = ?
   `).get(req.user.userId)
+  if (!profile) return res.status(404).json({ message: 'Profile not found' })
   res.json(profile)
 }
 
@@ -56,7 +60,16 @@ const updateProfile = (req, res) => {
   db.prepare(`
     UPDATE member_profiles SET age=?, gender=?, height=?, weight=?, fitness_goal=?, experience_level=?, injury_notes=?
     WHERE user_id=?
-  `).run(age, gender, height, weight, fitness_goal, experience_level, injury_notes, req.user.userId)
+  `).run(
+    age != null ? Number(age) : null,
+    gender || null,
+    height != null ? Number(height) : null,
+    weight != null ? Number(weight) : null,
+    fitness_goal || null,
+    experience_level || null,
+    injury_notes || null,
+    req.user.userId
+  )
   res.json({ message: 'Profile updated' })
 }
 
@@ -69,7 +82,7 @@ const getMembership = (req, res) => {
 const getTodayWorkout = (req, res) => {
   const userId = req.user.userId
   const todayStr = new Date().toISOString().split('T')[0]
-  const dayName = new Date().toLocaleDateString('en-US', { weekday: 'long' })
+  const dayName = DAYS[new Date().getDay()]
   const exercises = db.prepare(`
     SELECT we.*, dtl.completed, dtl.actual_sets, dtl.actual_reps, dtl.actual_weight, dtl.notes as log_notes, dtl.id as log_id
     FROM workout_exercises we
@@ -84,6 +97,12 @@ const getTodayWorkout = (req, res) => {
 const logWorkout = (req, res) => {
   const { exercise_id, completed, actual_sets, actual_reps, actual_weight, notes } = req.body
   const userId = req.user.userId
+  const owned = db.prepare(`
+    SELECT we.id FROM workout_exercises we
+    JOIN workout_plans wp ON wp.id = we.workout_plan_id
+    WHERE we.id = ? AND wp.member_id = ?
+  `).get(exercise_id, userId)
+  if (!owned) return res.status(403).json({ message: 'Exercise not in your plan' })
   const todayStr = new Date().toISOString().split('T')[0]
   const existing = db.prepare('SELECT id FROM daily_training_logs WHERE member_id=? AND exercise_id=? AND log_date=?').get(userId, exercise_id, todayStr)
   if (existing) {
@@ -99,7 +118,7 @@ const logWorkout = (req, res) => {
 const getProgress = (req, res) => {
   const userId = req.user.userId
   const weightHistory = db.prepare(`
-    SELECT log_date, actual_weight as weight FROM daily_training_logs
+    SELECT log_date, AVG(actual_weight) as weight FROM daily_training_logs
     WHERE member_id = ? AND actual_weight IS NOT NULL
     GROUP BY log_date ORDER BY log_date DESC LIMIT 30
   `).all(userId)
