@@ -13,10 +13,10 @@ function seed() {
   db.prepare('DELETE FROM notifications').run()
   db.prepare('DELETE FROM payments').run()
   db.prepare('DELETE FROM memberships').run()
+  db.prepare('DELETE FROM membership_plans').run()
   db.prepare('DELETE FROM member_profiles').run()
   db.prepare('DELETE FROM trainer_profiles').run()
   db.prepare('DELETE FROM users').run()
-  db.prepare('DELETE FROM membership_plans').run()
 
   const insertUser = db.prepare(`
     INSERT INTO users (full_name, email, password_hash, phone, role, language)
