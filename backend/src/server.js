@@ -19,6 +19,8 @@ app.use('/api/auth', require('./routes/auth'))
 app.use('/api/member', require('./routes/member'))
 app.use('/api/trainer', require('./routes/trainer'))
 app.use('/api/admin', require('./routes/admin'))
+app.use('/api/chat', require('./routes/chat'))
+app.use('/api/ai', require('./routes/ai'))
 
 require('./sockets/chatSocket')(io)
 
