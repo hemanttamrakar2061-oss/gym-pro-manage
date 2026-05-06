@@ -2,7 +2,6 @@
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
 import api from '../../services/api'
-import Button from '../../components/ui/Button'
 import Spinner from '../../components/ui/Spinner'
 
 export default function Workouts() {
@@ -11,7 +10,7 @@ export default function Workouts() {
   const [logging, setLogging] = useState({})
   const [error, setError] = useState(null)
 
-  const load = () => api.get('/api/member/workouts/today').then(r => setData(r.data)).catch(() => {})
+  const load = () => api.get('/api/member/workouts/today').then(r => setData(r.data)).catch(() => setData({ date: '', exercises: [] }))
   useEffect(() => { load() }, [])
 
   const toggle = async (ex) => {

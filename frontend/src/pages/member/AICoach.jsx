@@ -45,10 +45,10 @@ export default function AICoach() {
       <p className="text-body-sm text-on-dark-mute mb-8">Tell us about your goals and we'll generate a personalised plan.</p>
 
       <div className="flex gap-2 mb-8">
-        {['generate', 'history'].map(tabKey => (
+        {['generate', ...(result ? ['result'] : []), 'history'].map(tabKey => (
           <button key={tabKey} type="button" onClick={() => setTab(tabKey)}
             className={`px-5 py-2 rounded-full text-body-sm font-semibold capitalize transition-colors ${tab === tabKey ? 'bg-primary text-on-primary' : 'bg-surface-elevated text-on-dark-mute hover:text-on-dark'}`}>
-            {tabKey === 'generate' ? t('ai.generate') : t('ai.history')}
+            {tabKey === 'generate' ? t('ai.generate') : tabKey === 'history' ? t('ai.history') : 'Your Plan'}
           </button>
         ))}
       </div>
@@ -81,7 +81,7 @@ export default function AICoach() {
             </div>
             <div>
               <label className="text-body-sm text-stone font-medium block mb-3">{t('ai.days')}: <span className="text-on-dark font-bold">{form.available_days}</span></label>
-              <input type="range" min={1} max={7} value={form.available_days} onChange={e => set('available_days', parseInt(e.target.value))}
+              <input type="range" min={1} max={7} value={form.available_days} onChange={e => set('available_days', parseInt(e.target.value, 10))}
                 className="w-full accent-primary" />
             </div>
             <div>
