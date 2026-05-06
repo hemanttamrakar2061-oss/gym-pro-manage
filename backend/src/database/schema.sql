@@ -1,6 +1,3 @@
-PRAGMA journal_mode=WAL;
-PRAGMA foreign_keys=ON;
-
 CREATE TABLE IF NOT EXISTS users (
   id INTEGER PRIMARY KEY AUTOINCREMENT,
   full_name TEXT NOT NULL,
@@ -121,7 +118,7 @@ CREATE TABLE IF NOT EXISTS ai_training_requests (
   available_days INTEGER,
   equipment TEXT,
   injury_notes TEXT,
-  language TEXT NOT NULL DEFAULT 'en',
+  language TEXT NOT NULL DEFAULT 'en' CHECK(language IN ('en','ne')),
   ai_response TEXT,
   created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
