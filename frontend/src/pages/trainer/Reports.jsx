@@ -33,7 +33,7 @@ export default function TrainerReports() {
             <div className="bg-surface-deep rounded-full h-2">
               <div className="bg-primary h-2 rounded-full" style={{ width: `${Math.min(100, ((m.total_days || 0) / 30) * 100)}%` }} />
             </div>
-            <p className="text-caption text-on-dark-mute mt-2">{Math.round(((m.total_days || 0) / 30) * 100)}% attendance (last 30 days)</p>
+            <p className="text-caption text-on-dark-mute mt-2">{m.total_days || 0} / 30 session milestone</p>
           </div>
         ))}
       </div>

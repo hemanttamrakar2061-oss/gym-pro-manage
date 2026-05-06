@@ -16,8 +16,8 @@ export default function TrainerMembers() {
   }, [])
 
   const filtered = members.filter(m =>
-    m.full_name.toLowerCase().includes(search.toLowerCase()) ||
-    m.email.toLowerCase().includes(search.toLowerCase())
+    (m.full_name ?? '').toLowerCase().includes(search.toLowerCase()) ||
+    (m.email ?? '').toLowerCase().includes(search.toLowerCase())
   )
 
   if (loading) return <div className="flex justify-center pt-20"><Spinner /></div>

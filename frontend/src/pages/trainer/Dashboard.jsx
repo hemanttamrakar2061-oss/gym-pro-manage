@@ -9,11 +9,13 @@ import Button from '../../components/ui/Button'
 export default function TrainerDashboard() {
   const { t } = useTranslation()
   const [data, setData] = useState(null)
+  const [error, setError] = useState(false)
 
   useEffect(() => {
-    api.get('/api/trainer/dashboard').then(r => setData(r.data)).catch(() => setData({ members: [], totalMembers: 0 }))
+    api.get('/api/trainer/dashboard').then(r => setData(r.data)).catch(() => setError(true))
   }, [])
 
+  if (error) return <p className="text-body-sm text-red-400 pt-8">{t('common.error')}</p>
   if (!data) return <div className="flex justify-center pt-20"><Spinner /></div>
 
   return (
@@ -25,7 +27,7 @@ export default function TrainerDashboard() {
           <div key={m.id} className="bg-surface-elevated rounded-lg p-6">
             <div className="flex items-center gap-3 mb-4">
               <div className="w-10 h-10 rounded-full bg-primary/20 flex items-center justify-center font-bold text-primary">
-                {m.full_name[0]}
+                {m.full_name?.[0] ?? '?'}
               </div>
               <div>
                 <p className="text-body-md font-semibold text-on-dark">{m.full_name}</p>

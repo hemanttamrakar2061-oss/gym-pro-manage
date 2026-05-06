@@ -1,5 +1,5 @@
 // gym-app/frontend/src/pages/trainer/WorkoutPlans.jsx
-import { useEffect, useState } from 'react'
+import { useEffect, useState, useRef } from 'react'
 import { useTranslation } from 'react-i18next'
 import api from '../../services/api'
 import Button from '../../components/ui/Button'
@@ -13,10 +13,11 @@ export default function WorkoutPlans() {
   const [open, setOpen] = useState(false)
   const [saved, setSaved] = useState(false)
   const [error, setError] = useState(null)
-  const [form, setForm] = useState({
-    member_id: '', title: '', goal: '', start_date: '', end_date: '', notes: '',
-    exercises: [{ exercise_name: '', sets: '', reps: '', weight: '', duration_minutes: '', day_of_week: '' }]
-  })
+  const savedTimer = useRef(null)
+  const emptyForm = { member_id: '', title: '', goal: '', start_date: '', end_date: '', notes: '', exercises: [{ exercise_name: '', sets: '', reps: '', weight: '', duration_minutes: '', day_of_week: '' }] }
+  const [form, setForm] = useState(emptyForm)
+
+  useEffect(() => () => clearTimeout(savedTimer.current), [])
 
   useEffect(() => {
     api.get('/api/trainer/members').then(r => setMembers(r.data.members || [])).catch(() => {})
@@ -42,8 +43,10 @@ export default function WorkoutPlans() {
         })),
       })
       setOpen(false)
+      setForm(emptyForm)
       setSaved(true)
-      setTimeout(() => setSaved(false), 3000)
+      clearTimeout(savedTimer.current)
+      savedTimer.current = setTimeout(() => setSaved(false), 3000)
     } catch (err) {
       setError(err.response?.data?.message || t('common.error'))
     }
@@ -55,7 +58,7 @@ export default function WorkoutPlans() {
     <div>
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-display-md font-medium text-on-dark">{t('trainer.workoutPlans')}</h1>
-        <Button variant="cobalt" onClick={() => { setError(null); setOpen(true) }}>+ Create Plan</Button>
+        <Button variant="cobalt" onClick={() => { setError(null); setForm(emptyForm); setOpen(true) }}>+ Create Plan</Button>
       </div>
       {saved && <p className="text-body-sm text-green-400 mb-4">✓ Plan created successfully</p>}
       <Modal open={open} onClose={() => setOpen(false)} title="Create Workout Plan">

@@ -1,10 +1,12 @@
 // gym-app/frontend/src/pages/trainer/MemberDetail.jsx
 import { useEffect, useState } from 'react'
 import { useParams, Link } from 'react-router-dom'
+import { useTranslation } from 'react-i18next'
 import api from '../../services/api'
 import Spinner from '../../components/ui/Spinner'
 
 export default function MemberDetail() {
+  const { t } = useTranslation()
   const { id } = useParams()
   const [data, setData] = useState(null)
   const [error, setError] = useState(null)
@@ -22,7 +24,7 @@ export default function MemberDetail() {
     </div>
   )
   if (!data) return <div className="flex justify-center pt-20"><Spinner /></div>
-  const { member, logs, plan } = data
+  const { member, logs = [], plan } = data
   const exercises = (() => { try { return JSON.parse(plan?.exercises || '[]') } catch { return [] } })().filter(e => e.id)
 
   return (

@@ -1,5 +1,5 @@
 // gym-app/frontend/src/pages/trainer/Chat.jsx
-import { useEffect, useState, useRef } from 'react'
+import { useEffect, useState, useRef, useCallback } from 'react'
 import { useTranslation } from 'react-i18next'
 import { useAuthStore } from '../../store/authStore'
 import { useChat } from '../../hooks/useChat'
@@ -14,6 +14,7 @@ export default function TrainerChat() {
   const [text, setText] = useState('')
   const [loading, setLoading] = useState(true)
   const bottomRef = useRef(null)
+  const typingRef = useRef(null)
 
   useEffect(() => {
     api.get('/api/chat/conversations')
@@ -24,6 +25,11 @@ export default function TrainerChat() {
 
   const { messages, typing, sendMessage, sendTyping } = useChat(selectedId)
   useEffect(() => { bottomRef.current?.scrollIntoView({ behavior: 'smooth' }) }, [messages])
+
+  const debouncedTyping = useCallback(() => {
+    clearTimeout(typingRef.current)
+    typingRef.current = setTimeout(() => sendTyping(), 300)
+  }, [sendTyping])
 
   const selected = conversations.find(c => c.other_id === selectedId)
   const send = () => {
@@ -46,7 +52,7 @@ export default function TrainerChat() {
             <button key={c.other_id} type="button" onClick={() => setSelectedId(c.other_id)}
               className={`w-full text-left p-4 border-b border-hairline-dark hover:bg-surface-deep transition-colors ${selectedId === c.other_id ? 'bg-surface-deep' : ''}`}>
               <div className="flex items-center gap-3">
-                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold text-primary">{c.full_name[0]}</div>
+                <div className="w-8 h-8 rounded-full bg-primary/20 flex items-center justify-center text-sm font-bold text-primary">{c.full_name?.[0] ?? '?'}</div>
                 <div className="flex-1 min-w-0">
                   <p className="text-body-sm font-semibold text-on-dark truncate">{c.full_name}</p>
                   <p className="text-caption text-on-dark-mute truncate">{c.last_message}</p>
@@ -82,7 +88,7 @@ export default function TrainerChat() {
               <div ref={bottomRef} />
             </div>
             <div className="p-4 border-t border-hairline-dark flex gap-3">
-              <input value={text} onChange={e => { setText(e.target.value); sendTyping() }}
+              <input value={text} onChange={e => { setText(e.target.value); debouncedTyping() }}
                 onKeyDown={e => e.key === 'Enter' && !e.shiftKey && (e.preventDefault(), send())}
                 placeholder="Type a message..."
                 className="flex-1 rounded-md border border-hairline-dark bg-surface-deep text-on-dark px-4 py-3 text-body-md focus:outline-none focus:ring-2 focus:ring-primary" />
