@@ -10,6 +10,7 @@ router.post('/register', authLimiter, [
   body('full_name').trim().notEmpty().withMessage('Name required'),
   body('email').isEmail().normalizeEmail(),
   body('password').isLength({ min: 8 }).withMessage('Password min 8 chars'),
+  body('language').optional().isIn(['en', 'ne']).withMessage('Invalid language'),
 ], validate, ctrl.register)
 
 router.post('/login', authLimiter, [
@@ -20,7 +21,7 @@ router.post('/login', authLimiter, [
 router.get('/me', auth, ctrl.me)
 router.put('/language', auth, ctrl.updateLanguage)
 router.post('/forgot-password', [body('email').isEmail()], validate, ctrl.forgotPassword)
-router.post('/reset-password', [
+router.post('/reset-password', authLimiter, [
   body('email').isEmail(),
   body('otp').notEmpty(),
   body('password').isLength({ min: 8 }),

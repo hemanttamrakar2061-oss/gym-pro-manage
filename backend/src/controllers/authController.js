@@ -1,6 +1,7 @@
 // backend/src/controllers/authController.js
 const bcrypt = require('bcrypt')
 const jwt = require('jsonwebtoken')
+const { randomInt } = require('crypto')
 const db = require('../config/db')
 const { JWT_SECRET } = require('../config/env')
 
@@ -60,7 +61,7 @@ const forgotPassword = (req, res) => {
   const { email } = req.body
   const user = db.prepare('SELECT id FROM users WHERE email = ?').get(email)
   if (!user) return res.json({ message: 'If that email exists, a reset code was sent.' })
-  const otp = Math.floor(100000 + Math.random() * 900000).toString()
+  const otp = randomInt(100000, 1000000).toString()
   const expires = Date.now() + 15 * 60 * 1000
   db.prepare('UPDATE users SET reset_token = ?, reset_token_expires = ? WHERE id = ?').run(otp, expires, user.id)
   console.log(`[DEV] Password reset OTP for ${email}: ${otp}`)
