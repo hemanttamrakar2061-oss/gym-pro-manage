@@ -13,6 +13,7 @@ export default function MemberProfile() {
   const [form, setForm] = useState(null)
   const [saved, setSaved] = useState(false)
   const [loading, setLoading] = useState(false)
+  const [saveError, setSaveError] = useState(null)
 
   useEffect(() => {
     api.get('/api/member/profile').then(r => setForm(r.data)).catch(() => {})
@@ -27,11 +28,13 @@ export default function MemberProfile() {
     e.preventDefault()
     if (loading) return
     setLoading(true)
+    setSaveError(null)
     try {
       await api.put('/api/member/profile', form)
       setSaved(true)
       setTimeout(() => setSaved(false), 3000)
-    } catch {
+    } catch (err) {
+      setSaveError(err.response?.data?.message || 'Failed to save changes. Please try again.')
     } finally {
       setLoading(false)
     }
@@ -97,6 +100,7 @@ export default function MemberProfile() {
         <div className="flex items-center gap-4">
           <Button type="submit" variant="primary" disabled={loading}>{loading ? t('common.loading') : t('profile.save')}</Button>
           {saved && <span className="text-body-sm text-green-400">&#10003; Saved!</span>}
+          {saveError && <span className="text-body-sm text-red-400">{saveError}</span>}
         </div>
       </form>
     </div>
