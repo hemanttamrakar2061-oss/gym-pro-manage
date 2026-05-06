@@ -6,6 +6,7 @@ const generatePlan = async (req, res) => {
   const { goal, level, available_days, equipment, injury_notes } = req.body
   const userId = req.user.userId
   const user = db.prepare('SELECT language FROM users WHERE id=?').get(userId)
+  if (!user) return res.status(404).json({ message: 'User not found' })
   const prompt = buildPrompt({ goal, level, available_days, equipment, injury_notes, language: user.language })
   let ai_response
   try {

@@ -56,7 +56,9 @@ Rules:
 - Always end with: "Please confirm this plan with your trainer."
 - Respond in ${lang}.
 
-Return a structured plan with: training type, weekly schedule, daily workout (warm-up, main, cooldown), safety notes.`
+Return a structured plan with: training type, weekly schedule, daily workout (warm-up, main, cooldown), safety notes.
+
+Please confirm this plan with your trainer.`
 }
 
 module.exports = { callOpenAI, buildPrompt, FALLBACK }
