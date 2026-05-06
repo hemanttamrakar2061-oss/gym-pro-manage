@@ -15,11 +15,12 @@ export default function AdminPayments() {
   const [modal, setModal] = useState(false)
   const [form, setForm] = useState({ member_id: '', plan_id: '', amount: '', payment_method: 'cash' })
   const [loading, setLoading] = useState(true)
+  const [error, setError] = useState(null)
 
   const load = () => {
     Promise.all([api.get('/api/admin/payments'), api.get('/api/admin/members'), api.get('/api/admin/membership-plans')])
       .then(([p, m, pl]) => { setPayments(p.data.payments || []); setMembers(m.data.members || []); setPlans(pl.data.plans || []) })
-      .catch(() => {})
+      .catch(() => setError(t('common.error')))
       .finally(() => setLoading(false))
   }
   useEffect(() => { load() }, [])
@@ -28,19 +29,25 @@ export default function AdminPayments() {
   const set = (k, v) => setForm(f => ({ ...f, [k]: v }))
 
   const submit = async () => {
-    await api.post('/api/admin/payments', {
-      ...form,
-      member_id: parseInt(form.member_id, 10),
-      plan_id: parseInt(form.plan_id, 10),
-      amount: parseFloat(form.amount),
-    })
-    load(); setModal(false)
+    setError(null)
+    try {
+      await api.post('/api/admin/payments', {
+        ...form,
+        member_id: parseInt(form.member_id, 10),
+        plan_id: parseInt(form.plan_id, 10),
+        amount: parseFloat(form.amount),
+      })
+      load(); setModal(false)
+    } catch (err) {
+      setError(err.response?.data?.message || t('common.error'))
+    }
   }
 
   if (loading) return <div className="flex justify-center pt-20"><Spinner /></div>
 
   return (
     <div>
+      {error && !modal && <div className="bg-red-900/30 border border-red-500/30 rounded-md p-3 mb-4"><p className="text-body-sm text-red-400">{error}</p></div>}
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-display-md font-medium text-on-dark">{t('admin.payments')}</h1>
         <Button variant="cobalt" onClick={() => { setForm({ member_id: '', plan_id: '', amount: '', payment_method: 'cash' }); setModal(true) }}>Record Payment</Button>
@@ -69,8 +76,9 @@ export default function AdminPayments() {
         </table>
         {payments.length === 0 && <p className="text-body-sm text-on-dark-mute text-center p-8">{t('common.noData')}</p>}
       </div>
-      <Modal open={modal} onClose={() => setModal(false)} title="Record Payment">
+      <Modal open={modal} onClose={() => { setModal(false); setError(null) }} title="Record Payment">
         <div className="flex flex-col gap-4">
+          {error && <div className="bg-red-900/30 border border-red-500/30 rounded-md p-3"><p className="text-body-sm text-red-400">{error}</p></div>}
           <div><label className="text-body-sm text-on-dark-mute font-medium block mb-1">Member</label>
             <select className={inputClass} value={form.member_id} onChange={e => set('member_id', e.target.value)}>
               <option value="">Select member</option>

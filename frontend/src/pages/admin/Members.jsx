@@ -45,12 +45,20 @@ export default function AdminMembers() {
 
   const del = async (id) => {
     if (!confirm('Delete this member?')) return
-    await api.delete(`/api/admin/members/${id}`); load()
+    try {
+      await api.delete(`/api/admin/members/${id}`); load()
+    } catch (err) {
+      setError(err.response?.data?.message || t('common.error'))
+    }
   }
 
   const assignTrainer = async () => {
-    await api.put('/api/admin/assign-trainer', assignForm)
-    load(); setModal(null)
+    try {
+      await api.put('/api/admin/assign-trainer', assignForm)
+      load(); setModal(null)
+    } catch (err) {
+      setError(err.response?.data?.message || t('common.error'))
+    }
   }
 
   if (loading) return <div className="flex justify-center pt-20"><Spinner /></div>

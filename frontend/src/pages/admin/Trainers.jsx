@@ -16,7 +16,7 @@ export default function AdminTrainers() {
   const [error, setError] = useState(null)
 
   const emptyForm = { full_name: '', email: '', phone: '', specialization: '', experience_years: '', bio: '', certification: '', status: 'active' }
-  const load = () => api.get('/api/admin/trainers').then(r => setTrainers(r.data.trainers || [])).catch(() => {}).finally(() => setLoading(false))
+  const load = () => api.get('/api/admin/trainers').then(r => setTrainers(r.data.trainers || [])).catch(() => setError(t('common.error'))).finally(() => setLoading(false))
   useEffect(() => { load() }, [])
 
   const inputClass = 'w-full rounded-md border border-hairline-dark bg-surface-deep text-on-dark px-4 py-3 text-body-sm focus:outline-none focus:ring-1 focus:ring-primary'
@@ -34,13 +34,18 @@ export default function AdminTrainers() {
 
   const del = async (id) => {
     if (!confirm('Delete this trainer?')) return
-    await api.delete(`/api/admin/trainers/${id}`); load()
+    try {
+      await api.delete(`/api/admin/trainers/${id}`); load()
+    } catch (err) {
+      setError(err.response?.data?.message || t('common.error'))
+    }
   }
 
   if (loading) return <div className="flex justify-center pt-20"><Spinner /></div>
 
   return (
     <div>
+      {error && !modal && <div className="bg-red-900/30 border border-red-500/30 rounded-md p-3 mb-4"><p className="text-body-sm text-red-400">{error}</p></div>}
       <div className="flex items-center justify-between mb-8">
         <h1 className="text-display-md font-medium text-on-dark">{t('admin.trainers')}</h1>
         <Button variant="cobalt" onClick={() => { setForm(emptyForm); setError(null); setModal('add') }}>
