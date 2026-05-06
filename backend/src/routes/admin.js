@@ -1,0 +1,26 @@
+// backend/src/routes/admin.js
+const router = require('express').Router()
+const auth = require('../middleware/auth')
+const rbac = require('../middleware/rbac')
+const ctrl = require('../controllers/adminController')
+
+router.use(auth, rbac('admin'))
+router.get('/dashboard', ctrl.getDashboard)
+router.get('/members', ctrl.getMembers)
+router.post('/members', ctrl.createMember)
+router.put('/members/:id', ctrl.updateMember)
+router.delete('/members/:id', ctrl.deleteMember)
+router.get('/trainers', ctrl.getTrainers)
+router.post('/trainers', ctrl.createTrainer)
+router.put('/trainers/:id', ctrl.updateTrainer)
+router.delete('/trainers/:id', ctrl.deleteTrainer)
+router.put('/assign-trainer', ctrl.assignTrainer)
+router.get('/membership-plans', ctrl.getPlans)
+router.post('/membership-plans', ctrl.createPlan)
+router.put('/membership-plans/:id', ctrl.updatePlan)
+router.delete('/membership-plans/:id', ctrl.deletePlan)
+router.get('/payments', ctrl.getPayments)
+router.post('/payments', ctrl.recordPayment)
+router.get('/reports', ctrl.getReports)
+
+module.exports = router
