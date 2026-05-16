@@ -4,36 +4,50 @@ export default {
   theme: {
     extend: {
       colors: {
-        'canvas-dark':      '#000000',
-        'canvas-light':     '#ffffff',
-        'surface-deep':     '#0a0a0a',
-        'surface-elevated': '#16181a',
-        'surface-soft':     '#f4f4f4',
+        // ── Airbnb canvas & surface ──────────────────────────────────────
+        'canvas':           '#ffffff',
+        'canvas-dark':      '#ffffff',   // remapped: was black, now white canvas
+        'canvas-light':     '#f7f7f7',   // remapped: soft surface for alternating sections
+        'surface-deep':     '#f7f7f7',   // remapped: subtle bg (was near-black)
+        'surface-elevated': '#ffffff',   // remapped: card surface (was dark panel)
+        'surface-soft':     '#f7f7f7',
         'surface-card':     '#ffffff',
-        'primary':          '#494fdf',
-        'primary-bright':   '#4f55f1',
-        'primary-deep':     '#3a40c4',
+
+        // ── Airbnb accent: Rausch ────────────────────────────────────────
+        'primary':          '#ff385c',
+        'primary-bright':   '#ff385c',
+        'primary-deep':     '#e0304f',
         'on-primary':       '#ffffff',
-        'on-dark':          '#ffffff',
-        'on-dark-mute':     'rgba(255,255,255,0.72)',
-        'ink':              '#191c1f',
-        'body-text':        '#1f2226',
-        'muted':            '#505a63',
-        'stone':            '#8d969e',
-        'faint':            '#c9c9cd',
-        'hairline-light':   '#e2e2e7',
-        'hairline-strong':  '#191c1f',
+
+        // ── Airbnb ink ───────────────────────────────────────────────────
+        'ink':              '#222222',
+        'on-dark':          '#222222',   // remapped: text on light bg
+        'body-text':        '#222222',
+
+        // ── Airbnb muted / secondary text ────────────────────────────────
+        'muted':            '#6a6a6a',
+        'on-dark-mute':     '#6a6a6a',   // remapped
+        'stone':            '#6a6a6a',   // remapped
+
+        // ── Airbnb borders ───────────────────────────────────────────────
+        'hairline':         '#dddddd',
+        'hairline-light':   '#dddddd',   // remapped
+        'hairline-dark':    '#dddddd',   // remapped (was used but undefined — now defined)
+        'hairline-strong':  '#222222',
+        'faint':            '#ebebeb',
       },
       borderRadius: {
+        'none': '0',
+        'xs':   '4px',
         'sm':   '8px',
-        'md':   '12px',
+        'md':   '14px',
         'lg':   '20px',
-        'xl':   '28px',
+        'xl':   '32px',
         'full': '9999px',
       },
       fontFamily: {
-        sans: ['Inter', 'system-ui', 'sans-serif'],
-        display: ['Inter', 'system-ui', 'sans-serif'],
+        sans:    ['"Airbnb Cereal VF"', 'Circular', 'system-ui', 'sans-serif'],
+        display: ['"Airbnb Cereal VF"', 'Circular', 'system-ui', 'sans-serif'],
       },
       fontSize: {
         'display-xl': ['80px',  { lineHeight: '1.0',  letterSpacing: '-0.8px' }],
@@ -46,6 +60,11 @@ export default {
         'body-md':    ['16px',  { lineHeight: '1.5',  letterSpacing: '0.24px' }],
         'body-sm':    ['14px',  { lineHeight: '1.43', letterSpacing: '0' }],
         'caption':    ['13px',  { lineHeight: '1.4',  letterSpacing: '0' }],
+      },
+      boxShadow: {
+        'card':   '0 1px 3px rgba(0,0,0,0.08), 0 1px 2px rgba(0,0,0,0.04)',
+        'card-hover': '0 4px 12px rgba(0,0,0,0.12)',
+        'panel':  '0 8px 24px rgba(0,0,0,0.10)',
       },
     },
   },

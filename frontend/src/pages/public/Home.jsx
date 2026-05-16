@@ -1,4 +1,3 @@
-// gym-app/frontend/src/pages/public/Home.jsx
 import { Link } from 'react-router-dom'
 import { useEffect, useState } from 'react'
 import { useTranslation } from 'react-i18next'
@@ -27,14 +26,14 @@ export default function Home() {
 
   return (
     <div>
-      {/* Hero Band — canvas-dark */}
-      <section className="bg-canvas-dark min-h-[90vh] flex items-center px-6 py-24">
+      {/* Hero — white canvas with Rausch accent */}
+      <section className="bg-white min-h-[88vh] flex items-center px-6 py-24">
         <div className="max-w-6xl mx-auto w-full">
           <Badge variant="featured" className="mb-6">Nepal's Gym Platform</Badge>
-          <h1 className="text-[clamp(48px,8vw,136px)] font-medium text-on-dark leading-[1.0] tracking-[-0.02em] mb-8 max-w-4xl">
+          <h1 className="text-[clamp(48px,8vw,120px)] font-semibold text-ink leading-[1.0] tracking-[-0.02em] mb-8 max-w-4xl">
             Train Smarter.<br />Track Better.
           </h1>
-          <p className="text-body-lg text-on-dark-mute mb-10 max-w-xl">
+          <p className="text-body-lg text-muted mb-10 max-w-xl">
             GymPro Nepal gives members, trainers, and gym admins everything they need — in one bilingual platform.
           </p>
           <div className="flex flex-wrap gap-4">
@@ -48,24 +47,24 @@ export default function Home() {
           <div className="mt-16 grid grid-cols-3 gap-8 max-w-lg">
             {[['250+', 'Members'], ['8', 'Trainers'], ['3', 'Plans']].map(([n, l]) => (
               <div key={l}>
-                <p className="text-display-lg font-medium text-on-dark">{n}</p>
-                <p className="text-body-sm text-on-dark-mute">{l}</p>
+                <p className="text-display-lg font-semibold text-ink">{n}</p>
+                <p className="text-body-sm text-muted">{l}</p>
               </div>
             ))}
           </div>
         </div>
       </section>
 
-      {/* Features Band — canvas-light */}
-      <section className="bg-canvas-light px-6 py-24">
+      {/* Features — soft surface */}
+      <section className="bg-surface-soft px-6 py-24">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-display-md font-medium text-ink mb-4">Everything you need</h2>
+          <h2 className="text-display-md font-semibold text-ink mb-4">Everything you need</h2>
           <p className="text-body-lg text-muted mb-16 max-w-lg">Built for Nepali gyms. Works for members, trainers, and admins.</p>
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
             {features.map(f => (
-              <div key={f.title} className="bg-surface-card border border-hairline-light rounded-lg p-8 hover:border-primary/30 transition-colors">
+              <div key={f.title} className="bg-white border border-hairline rounded-md p-8 hover:shadow-card-hover transition-shadow">
                 <span className="text-4xl mb-4 block">{f.icon}</span>
-                <h3 className="text-heading-sm font-medium text-ink mb-2">{f.title}</h3>
+                <h3 className="text-heading-sm font-semibold text-ink mb-2">{f.title}</h3>
                 <p className="text-body-sm text-muted">{f.desc}</p>
               </div>
             ))}
@@ -73,24 +72,24 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Pricing Band — canvas-dark */}
-      <section className="bg-canvas-dark px-6 py-24">
+      {/* Pricing — white */}
+      <section className="bg-white px-6 py-24">
         <div className="max-w-6xl mx-auto">
-          <h2 className="text-display-md font-medium text-on-dark mb-4">{t('pricing.title')}</h2>
-          <p className="text-body-lg text-on-dark-mute mb-16">No hidden fees. Cancel anytime.</p>
+          <h2 className="text-display-md font-semibold text-ink mb-4">{t('pricing.title')}</h2>
+          <p className="text-body-lg text-muted mb-16">No hidden fees. Cancel anytime.</p>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             {plans.map((plan, i) => {
               const featured = i === 1
               const featureList = (() => { try { return JSON.parse(plan.features) } catch { return [] } })()
               return (
-                <div key={plan.id} className={`rounded-lg p-8 ${featured ? 'bg-primary text-on-primary' : 'bg-surface-elevated text-on-dark'}`}>
+                <div key={plan.id} className={`rounded-md p-8 ${featured ? 'bg-primary text-on-primary' : 'bg-white border border-hairline'}`}>
                   {featured && <Badge variant="neutral" className="mb-4">{t('pricing.mostPopular')}</Badge>}
-                  <h3 className="text-heading-lg font-medium mb-2">{plan.name}</h3>
-                  <p className="text-display-md font-medium mb-1">Rs. {plan.price.toLocaleString()}</p>
-                  <p className={`text-body-sm mb-8 ${featured ? 'text-on-primary/70' : 'text-on-dark-mute'}`}>{plan.duration_days} days</p>
+                  <h3 className={`text-heading-lg font-semibold mb-2 ${featured ? 'text-on-primary' : 'text-ink'}`}>{plan.name}</h3>
+                  <p className={`text-display-md font-semibold mb-1 ${featured ? 'text-on-primary' : 'text-ink'}`}>Rs. {plan.price.toLocaleString()}</p>
+                  <p className={`text-body-sm mb-8 ${featured ? 'text-on-primary/70' : 'text-muted'}`}>{plan.duration_days} days</p>
                   <ul className="flex flex-col gap-3 mb-8">
                     {featureList.map(f => (
-                      <li key={f} className={`text-body-sm flex items-start gap-2 ${featured ? 'text-on-primary' : 'text-on-dark-mute'}`}>
+                      <li key={f} className={`text-body-sm flex items-start gap-2 ${featured ? 'text-on-primary' : 'text-muted'}`}>
                         <span className="mt-0.5">✓</span>{f}
                       </li>
                     ))}
@@ -105,17 +104,17 @@ export default function Home() {
         </div>
       </section>
 
-      {/* Trainers Band — canvas-light */}
+      {/* Trainers — soft surface */}
       {trainers.length > 0 && (
-        <section className="bg-canvas-light px-6 py-24">
+        <section className="bg-surface-soft px-6 py-24">
           <div className="max-w-6xl mx-auto">
-            <h2 className="text-display-md font-medium text-ink mb-16">Meet our trainers</h2>
+            <h2 className="text-display-md font-semibold text-ink mb-16">Meet our trainers</h2>
             <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
               {trainers.map(tr => (
-                <div key={tr.id} className="bg-surface-card border border-hairline-light rounded-lg p-8 text-center">
+                <div key={tr.id} className="bg-white border border-hairline rounded-md p-8 text-center hover:shadow-card-hover transition-shadow">
                   <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center text-3xl mx-auto mb-4">🏋️</div>
-                  <h3 className="text-heading-sm font-medium text-ink">{tr.full_name}</h3>
-                  <p className="text-body-sm text-muted mt-1">{tr.specialization}</p>
+                  <h3 className="text-heading-sm font-semibold text-ink">{tr.full_name}</h3>
+                  <p className="text-body-sm text-primary mt-1 font-semibold">{tr.specialization}</p>
                   <p className="text-body-sm text-muted mt-1">{tr.experience_years} years experience</p>
                   {tr.bio && <p className="text-body-sm text-muted mt-3 line-clamp-2">{tr.bio}</p>}
                 </div>
@@ -128,9 +127,9 @@ export default function Home() {
         </section>
       )}
 
-      {/* CTA Band */}
+      {/* CTA — Rausch */}
       <section className="bg-primary px-6 py-24 text-center">
-        <h2 className="text-display-md font-medium text-on-primary mb-6">Ready to start your fitness journey?</h2>
+        <h2 className="text-display-md font-semibold text-on-primary mb-6">Ready to start your fitness journey?</h2>
         <p className="text-body-lg text-on-primary/80 mb-10">Join hundreds of members training smarter with GymPro Nepal.</p>
         <Button variant="dark" size="lg" onClick={() => window.location.href = '/register'}>Create Free Account</Button>
       </section>

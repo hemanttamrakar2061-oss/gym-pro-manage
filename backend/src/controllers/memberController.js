@@ -159,4 +159,25 @@ const markNotificationRead = (req, res) => {
   res.json({ message: 'Marked read' })
 }
 
-module.exports = { getDashboard, getProfile, updateProfile, getMembership, getTodayWorkout, logWorkout, getProgress, getPayments, getNotifications, markNotificationRead }
+const getWeekWorkout = (req, res) => {
+  const userId = req.user.userId
+  const todayStr = new Date().toISOString().split('T')[0]
+  const exercises = db.prepare(`
+    SELECT we.*, wp.title as plan_title,
+           dtl.completed, dtl.actual_sets, dtl.actual_reps, dtl.actual_weight
+    FROM workout_exercises we
+    JOIN workout_plans wp ON wp.id = we.workout_plan_id
+    LEFT JOIN daily_training_logs dtl
+      ON dtl.exercise_id = we.id AND dtl.log_date = ? AND dtl.member_id = ?
+    WHERE wp.member_id = ?
+    ORDER BY
+      CASE we.day_of_week
+        WHEN 'Monday'    THEN 1 WHEN 'Tuesday'   THEN 2 WHEN 'Wednesday' THEN 3
+        WHEN 'Thursday'  THEN 4 WHEN 'Friday'    THEN 5 WHEN 'Saturday'  THEN 6
+        WHEN 'Sunday'    THEN 7 ELSE 8
+      END, we.id
+  `).all(todayStr, userId, userId)
+  res.json({ exercises })
+}
+
+module.exports = { getDashboard, getProfile, updateProfile, getMembership, getTodayWorkout, getWeekWorkout, logWorkout, getProgress, getPayments, getNotifications, markNotificationRead }

@@ -24,14 +24,14 @@ export default function NavBar() {
     : null
 
   return (
-    <nav className="fixed top-0 left-0 right-0 z-40 h-16 bg-canvas-dark border-b border-hairline-dark flex items-center px-6">
-      <Link to="/" className="text-heading-sm font-medium text-on-dark mr-10 shrink-0">
+    <nav className="fixed top-0 left-0 right-0 z-40 h-16 bg-white border-b border-hairline flex items-center px-6">
+      <Link to="/" className="text-heading-sm font-semibold text-primary mr-10 shrink-0">
         GymPro Nepal
       </Link>
       <div className="hidden lg:flex items-center gap-8 flex-1">
         {links.map(l => (
           <NavLink key={l.to} to={l.to} end className={({ isActive }) =>
-            `text-body-md transition-colors ${isActive ? 'text-on-dark' : 'text-on-dark-mute hover:text-on-dark'}`
+            `text-body-md transition-colors ${isActive ? 'text-ink font-semibold' : 'text-muted hover:text-ink'}`
           }>{l.label}</NavLink>
         ))}
       </div>
@@ -40,20 +40,20 @@ export default function NavBar() {
         {dashLink
           ? <Button variant="primary" size="sm" onClick={() => navigate(dashLink.to)}>{dashLink.label}</Button>
           : <>
-              <Link to="/login" className="text-body-md text-on-dark-mute hover:text-on-dark transition-colors">{t('nav.login')}</Link>
+              <Link to="/login" className="text-body-md text-muted hover:text-ink transition-colors">{t('nav.login')}</Link>
               <Button variant="primary" size="sm" onClick={() => navigate('/register')}>{t('nav.register')}</Button>
             </>
         }
       </div>
-      <button className="lg:hidden ml-auto text-on-dark-mute" onClick={() => setOpen(o => !o)}>
+      <button className="lg:hidden ml-auto text-muted hover:text-ink" onClick={() => setOpen(o => !o)}>
         <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d={open ? 'M6 18L18 6M6 6l12 12' : 'M4 6h16M4 12h16M4 18h16'} />
         </svg>
       </button>
       {open && (
-        <div className="lg:hidden absolute top-16 left-0 right-0 bg-canvas-dark border-b border-hairline-dark p-6 flex flex-col gap-4">
-          {links.map(l => <Link key={l.to} to={l.to} className="text-body-md text-on-dark-mute" onClick={() => setOpen(false)}>{l.label}</Link>)}
-          <Link to="/login" className="text-body-md text-on-dark" onClick={() => setOpen(false)}>{t('nav.login')}</Link>
+        <div className="lg:hidden absolute top-16 left-0 right-0 bg-white border-b border-hairline p-6 flex flex-col gap-4 shadow-panel">
+          {links.map(l => <Link key={l.to} to={l.to} className="text-body-md text-muted hover:text-ink" onClick={() => setOpen(false)}>{l.label}</Link>)}
+          <Link to="/login" className="text-body-md text-ink font-semibold" onClick={() => setOpen(false)}>{t('nav.login')}</Link>
         </div>
       )}
     </nav>

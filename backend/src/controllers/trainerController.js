@@ -14,10 +14,10 @@ const getDashboard = (req, res) => {
 
 const getMembers = (req, res) => {
   const members = db.prepare(`
-    SELECT u.id, u.full_name, u.email, u.phone, u.status, mp.*,
+    SELECT mp.*, u.id, u.full_name, u.email, u.phone, u.status,
            (SELECT COUNT(DISTINCT log_date) FROM daily_training_logs WHERE member_id=u.id AND completed=1) as total_days
     FROM users u JOIN member_profiles mp ON mp.user_id=u.id
-    WHERE mp.assigned_trainer_id=?
+    WHERE mp.assigned_trainer_id=? AND u.role='member'
     ORDER BY u.full_name
   `).all(req.user.userId)
   res.json({ members })
@@ -29,7 +29,7 @@ const getMemberById = (req, res) => {
   const exists = db.prepare('SELECT u.id FROM users u WHERE u.id=? AND u.role=?').get(memberId, 'member')
   if (!exists) return res.status(404).json({ message: 'Member not found' })
   const member = db.prepare(`
-    SELECT u.*, mp.* FROM users u JOIN member_profiles mp ON mp.user_id=u.id
+    SELECT mp.*, u.* FROM users u JOIN member_profiles mp ON mp.user_id=u.id
     WHERE u.id=? AND mp.assigned_trainer_id=?
   `).get(memberId, trainerId)
   if (!member) return res.status(403).json({ message: 'Not your member' })

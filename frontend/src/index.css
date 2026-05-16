@@ -4,6 +4,14 @@
 
 @layer base {
   * { box-sizing: border-box; }
-  body { font-family: 'Inter', system-ui, sans-serif; }
-  h1, h2, h3, h4, h5, h6 { font-family: 'Inter Display', 'Inter', system-ui, sans-serif; font-weight: 500; }
+  body {
+    font-family: 'Airbnb Cereal VF', Circular, system-ui, sans-serif;
+    background-color: #ffffff;
+    color: #222222;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Airbnb Cereal VF', Circular, system-ui, sans-serif;
+    font-weight: 600;
+  }
 }

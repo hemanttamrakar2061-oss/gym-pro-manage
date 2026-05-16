@@ -64,7 +64,8 @@ const deleteMember = (req, res) => {
 
 const getTrainers = (req, res) => {
   const trainers = db.prepare(`
-    SELECT u.id, u.full_name, u.email, u.phone, u.status, tp.*,
+    SELECT u.id, u.full_name, u.email, u.phone, u.status,
+           tp.specialization, tp.experience_years, tp.bio, tp.certification, tp.photo_url,
            COUNT(mp.user_id) as member_count
     FROM users u
     LEFT JOIN trainer_profiles tp ON tp.user_id=u.id

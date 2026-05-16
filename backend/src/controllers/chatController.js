@@ -4,17 +4,22 @@ const db = require('../config/db')
 const getConversations = (req, res) => {
   const userId = req.user.userId
   const convs = db.prepare(`
-    SELECT DISTINCT
-      CASE WHEN sender_id=? THEN receiver_id ELSE sender_id END as other_id,
+    WITH partners AS (
+      SELECT DISTINCT
+        CASE WHEN sender_id=? THEN receiver_id ELSE sender_id END AS other_id
+      FROM chat_messages
+      WHERE sender_id=? OR receiver_id=?
+    )
+    SELECT
+      p.other_id,
       u.full_name, u.role,
-      (SELECT message FROM chat_messages WHERE (sender_id=? AND receiver_id=other_id) OR (sender_id=other_id AND receiver_id=?) ORDER BY id DESC LIMIT 1) as last_message,
-      (SELECT created_at FROM chat_messages WHERE (sender_id=? AND receiver_id=other_id) OR (sender_id=other_id AND receiver_id=?) ORDER BY id DESC LIMIT 1) as last_at,
-      (SELECT COUNT(*) FROM chat_messages WHERE sender_id=other_id AND receiver_id=? AND is_read=0) as unread
-    FROM chat_messages cm
-    JOIN users u ON u.id = CASE WHEN sender_id=? THEN receiver_id ELSE sender_id END
-    WHERE sender_id=? OR receiver_id=?
+      (SELECT message FROM chat_messages WHERE (sender_id=? AND receiver_id=p.other_id) OR (sender_id=p.other_id AND receiver_id=?) ORDER BY id DESC LIMIT 1) as last_message,
+      (SELECT created_at FROM chat_messages WHERE (sender_id=? AND receiver_id=p.other_id) OR (sender_id=p.other_id AND receiver_id=?) ORDER BY id DESC LIMIT 1) as last_at,
+      (SELECT COUNT(*) FROM chat_messages WHERE sender_id=p.other_id AND receiver_id=? AND is_read=0) as unread
+    FROM partners p
+    JOIN users u ON u.id = p.other_id
     ORDER BY last_at DESC
-  `).all(userId,userId,userId,userId,userId,userId,userId,userId,userId)
+  `).all(userId, userId, userId, userId, userId, userId, userId, userId)
   res.json({ conversations: convs })
 }
 

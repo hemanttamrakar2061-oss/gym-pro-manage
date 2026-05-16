@@ -11,9 +11,28 @@
     "noMembership": "No active membership"
   },
   "workout": {
-    "title": "Workout", "today": "Today's Workout",
+    "title": "Workout", "today": "Today", "thisWeek": "This Week",
     "completed": "Completed", "pending": "Pending",
-    "noWorkout": "No workout assigned for today"
+    "noWorkout": "No workout assigned for today",
+    "noWorkoutHint": "Ask your trainer to assign a workout plan, or try the AI Coach.",
+    "tryAICoach": "Try AI Coach",
+    "noPlan": "No workout plan assigned",
+    "noPlanHint": "Ask your trainer to assign a weekly plan, or generate one with AI.",
+    "unscheduled": "Unscheduled"
+  },
+  "diet": {
+    "title": "Diet Plan", "subtitle": "Personalized nutrition based on your body stats and goal",
+    "yourStats": "Your Stats", "editProfile": "Edit Profile",
+    "incompleteProfile": "Profile incomplete",
+    "incompleteProfileHint": "Add your age, height, and weight in Profile to generate a plan.",
+    "goToProfile": "Go to Profile →",
+    "activityLevel": "Activity Level",
+    "generate": "Generate My Diet Plan", "generating": "Generating…",
+    "calories": "Calories", "protein": "Protein", "carbs": "Carbs", "fat": "Fat",
+    "dailyTarget": "daily target",
+    "mealPlan": "Your Personalized Meal Plan",
+    "disclaimer": "Nutrition plans are AI-generated estimates. Always confirm with a qualified nutritionist or your healthcare provider.",
+    "history": "Past Diet Plans"
   },
   "profile": {
     "title": "Profile", "name": "Full Name", "email": "Email",
@@ -30,7 +49,11 @@
     "title": "AI Coach", "generate": "Generate Plan",
     "goal": "Fitness Goal", "level": "Experience Level",
     "days": "Days per week", "equipment": "Equipment",
-    "injuries": "Injury notes", "history": "Previous Plans"
+    "injuries": "Injury notes", "history": "Previous Plans",
+    "newChat": "New Chat", "noConversations": "No conversations yet. Start a new chat!",
+    "placeholder": "Message AI Coach… (Enter to send, Shift+Enter for new line)",
+    "disclaimer": "AI Coach can make mistakes. Always verify with your trainer.",
+    "thinking": "AI is thinking…"
   },
   "progress": { "title": "Progress", "weight": "Weight", "attendance": "Attendance" },
   "payments": { "title": "Payments", "amount": "Amount", "date": "Date", "method": "Method", "status": "Status" },
