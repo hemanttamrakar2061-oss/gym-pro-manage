@@ -1,7 +1,7 @@
 // backend/src/controllers/adminController.js
 const bcrypt = require('bcrypt')
 const db = require('../config/db')
-
+// counting algorithm and matching algorithm like 
 const getDashboard = (req, res) => {
   const totalMembers = db.prepare("SELECT COUNT(*) as c FROM users WHERE role='member'").get().c
   const totalTrainers = db.prepare("SELECT COUNT(*) as c FROM users WHERE role='trainer'").get().c
@@ -17,7 +17,7 @@ const getDashboard = (req, res) => {
   `).get(`${new Date().toISOString().slice(0,7)}%`).c
   res.json({ totalMembers, totalTrainers, activeMs, expiredMs, monthlyRevenue, pendingPayments, newThisMonth })
 }
-
+// sorting algorithm like orderby descending order DESC & graph relationship and mapping 
 const getMembers = (req, res) => {
   const members = db.prepare(`
     SELECT u.id, u.full_name, u.email, u.phone, u.status, u.created_at,
@@ -36,10 +36,13 @@ const getMembers = (req, res) => {
 
 const createMember = (req, res) => {
   const { full_name, email, password, phone } = req.body
+  // searching algorithm is used with prepared statement
   if (db.prepare('SELECT id FROM users WHERE email=?').get(email)) {
     return res.status(409).json({ message: 'Email already exists' })
   }
+  // hashing algorithm
   const password_hash = bcrypt.hashSync(password || 'Member@123', 12)
+  // atomic transaction algorithm
   const result = db.transaction(() => {
     const { lastInsertRowid: userId } = db.prepare(
       `INSERT INTO users (full_name, email, password_hash, phone, role) VALUES (?,?,?,?,'member')`
@@ -61,7 +64,7 @@ const deleteMember = (req, res) => {
   db.prepare("DELETE FROM users WHERE id=? AND role='member'").run(req.params.id)
   res.json({ message: 'Member deleted' })
 }
-
+// sorting algorithm order by fullname & grouping algorithm
 const getTrainers = (req, res) => {
   const trainers = db.prepare(`
     SELECT u.id, u.full_name, u.email, u.phone, u.status,
@@ -78,10 +81,13 @@ const getTrainers = (req, res) => {
 
 const createTrainer = (req, res) => {
   const { full_name, email, password, phone, specialization, experience_years, bio, certification } = req.body
+  // searching algorithm 
   if (db.prepare('SELECT id FROM users WHERE email=?').get(email)) {
     return res.status(409).json({ message: 'Email already exists' })
   }
+  // hashing algorithm
   const password_hash = bcrypt.hashSync(password || 'Trainer@123', 12)
+ // transaction algorithm 
   const result = db.transaction(() => {
     const { lastInsertRowid: userId } = db.prepare(
       `INSERT INTO users (full_name, email, password_hash, phone, role) VALUES (?,?,?,?,'trainer')`
@@ -140,7 +146,7 @@ const deletePlan = (req, res) => {
   db.prepare('UPDATE membership_plans SET status=? WHERE id=?').run('inactive', req.params.id)
   res.json({ message: 'Plan deactivated' })
 }
-
+// order by p.id DESC & join graph relation concept and mapping concept
 const getPayments = (req, res) => {
   const payments = db.prepare(`
     SELECT p.*, u.full_name, u.email, mp_plan.name as plan_name
@@ -155,9 +161,12 @@ const getPayments = (req, res) => {
 const recordPayment = (req, res) => {
   const { member_id, plan_id, amount, payment_method } = req.body
   const today = new Date().toISOString().split('T')[0]
+  // searching algorithm 
   const plan = db.prepare('SELECT * FROM membership_plans WHERE id=?').get(plan_id)
   if (!plan) return res.status(404).json({ message: 'Plan not found' })
-  const endDate = new Date(Date.now() + plan.duration_days * 86400000).toISOString().split('T')[0]
+ // arithmetic algorithm date calculation 
+    const endDate = new Date(Date.now() + plan.duration_days * 86400000).toISOString().split('T')[0]
+  // atomic transaction algorithm
   const result = db.transaction(() => {
     const { lastInsertRowid: msId } = db.prepare(
       `INSERT INTO memberships (member_id,plan_id,start_date,end_date,status,payment_status) VALUES (?,?,?,?,'active','paid')`
@@ -169,7 +178,7 @@ const recordPayment = (req, res) => {
   })()
   res.status(201).json({ membershipId: result })
 }
-
+// grouping algorithm 
 const getReports = (req, res) => {
   const revenueByMonth = db.prepare(`
     SELECT substr(paid_at,1,7) as month, SUM(amount) as total

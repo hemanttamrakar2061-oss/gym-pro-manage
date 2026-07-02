@@ -6,6 +6,7 @@ const { callAI, callAIChat, buildPrompt, buildSystemPrompt, FALLBACK, CHAT_FALLB
 const generatePlan = async (req, res) => {
   const { goal, level, available_days, equipment, injury_notes } = req.body
   const userId = req.user.userId
+  // searching algorithm and join algorithm (graph concept)
   const user = db.prepare(`
     SELECT u.language, mp.age, mp.gender, mp.weight, mp.height
     FROM users u LEFT JOIN member_profiles mp ON mp.user_id = u.id
@@ -16,6 +17,7 @@ const generatePlan = async (req, res) => {
     language: user.language, age: user.age, gender: user.gender, weight: user.weight, height: user.height })
   let ai_response
   try {
+    // ai processing (heuristic / nlp algorithm )
     ai_response = await callAI(prompt)
   } catch (err) {
     console.error('AI error:', err.message)
@@ -31,7 +33,7 @@ const getHistory = (req, res) => {
   const history = db.prepare('SELECT * FROM ai_training_requests WHERE member_id=? ORDER BY id DESC LIMIT 10').all(req.user.userId)
   res.json({ history })
 }
-
+// searching algorithm
 const getHistoryById = (req, res) => {
   const record = db.prepare('SELECT * FROM ai_training_requests WHERE id=? AND member_id=?').get(req.params.id, req.user.userId)
   if (!record) return res.status(404).json({ message: 'Not found' })
@@ -40,6 +42,7 @@ const getHistoryById = (req, res) => {
 
 // ── Conversations ─────────────────────────────────────────────────────────
 const getConversations = (req, res) => {
+  // sorting algorithm order by and counting algorithm 
   const rows = db.prepare(`
     SELECT c.*,
       (SELECT content FROM ai_messages WHERE conversation_id=c.id AND role != 'system' ORDER BY id DESC LIMIT 1) as last_message,
@@ -71,7 +74,8 @@ const deleteConversation = (req, res) => {
 const getConvMessages = (req, res) => {
   const conv = db.prepare('SELECT * FROM ai_conversations WHERE id=? AND member_id=?').get(req.params.id, req.user.userId)
   if (!conv) return res.status(404).json({ message: 'Not found' })
-  const messages = db.prepare(
+  // sorting algorithm order by
+    const messages = db.prepare(
     "SELECT * FROM ai_messages WHERE conversation_id=? AND role != 'system' ORDER BY id ASC"
   ).all(req.params.id)
   res.json({ conversation: conv, messages })
@@ -81,7 +85,7 @@ const getConvMessages = (req, res) => {
 const chat = async (req, res) => {
   const { conversation_id, message } = req.body
   if (!message?.trim()) return res.status(400).json({ message: 'Message is required' })
-
+  // seraching algorithm
   const userId = req.user.userId
   const conv = db.prepare('SELECT * FROM ai_conversations WHERE id=? AND member_id=?').get(conversation_id, userId)
   if (!conv) return res.status(404).json({ message: 'Conversation not found' })
@@ -91,6 +95,7 @@ const chat = async (req, res) => {
 
   // Auto-name the conversation from the first user message (truncated)
   if (conv.title === 'New Chat') {
+   // string manipulation algorithm 
     const shortTitle = message.trim().slice(0, 50) + (message.trim().length > 50 ? '…' : '')
     db.prepare('UPDATE ai_conversations SET title=? WHERE id=?').run(shortTitle, conversation_id)
   }
@@ -105,10 +110,12 @@ const chat = async (req, res) => {
   `).get(userId)
 
   // Build messages array: system + last 20 non-system messages
+  // sorting algorithm order by descending and traversal algorithm (list processing)=
+  // this algorithm can iterating over message list and reversing order
   const history = db.prepare(
     "SELECT role, content FROM ai_messages WHERE conversation_id=? AND role != 'system' ORDER BY id DESC LIMIT 20"
   ).all(conversation_id).reverse()
-
+// stack/Queue concept (chat system )=Queue /sepquence processing algorithm
   const messages = [
     { role: 'system', content: buildSystemPrompt(user) },
     ...history,
@@ -117,6 +124,7 @@ const chat = async (req, res) => {
   // Call AI
   let aiText
   try {
+    // ai processing (heuristic/nlp algorithm)
     aiText = await callAIChat(messages)
     if (!aiText) aiText = CHAT_FALLBACK
   } catch (err) {
@@ -134,7 +142,7 @@ const chat = async (req, res) => {
   const saved = db.prepare('SELECT * FROM ai_messages WHERE id=?').get(lastInsertRowid)
   res.json({ message: saved })
 }
-
+// join algorithm (graph concept)
 const deleteMessage = (req, res) => {
   const msg = db.prepare(`
     SELECT am.id FROM ai_messages am
